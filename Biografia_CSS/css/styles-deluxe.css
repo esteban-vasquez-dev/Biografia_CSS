@@ -1,0 +1,385 @@
+/* =================================
+   ESTILOS DELUXE (NEGRO Y DORADO) - 
+   ================================= */
+
+
+/* ---------- VARIABLES ---------- */
+:root{
+    --negro:#070707;
+    --carbon:#121212;
+    --oro:#C9A24B;
+    --oro-claro:#F1DFA0;
+    --oro-oscuro:#8C6D2A;
+    --marfil:#EDE6D3;
+}
+
+
+/* ---------- BASE ---------- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;          /* los enlaces del menú se deslizan suavemente */
+}
+
+body{
+    font-family: 'Jost', 'Inter', Geneva, Tahoma, sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--marfil);
+    min-height: 100vh;
+    padding: 0 4%;
+
+    /* Dos resplandores dorados sobre negro; quedan fijos al hacer scroll.
+       Sirven además para que se note el desenfoque del menú (backdrop-filter). */
+    background:
+        radial-gradient(60rem 40rem at 90% -10%, rgba(201, 162, 75, 0.20), transparent 60%),
+        radial-gradient(50rem 40rem at -10% 110%, rgba(201, 162, 75, 0.12), transparent 60%),
+        var(--negro);
+    background-attachment: fixed;
+}
+
+::selection{
+    background-color: var(--oro);
+    color: var(--negro);
+}
+
+[id]{
+    scroll-margin-top: calc(5rem + 2vh);   /* el menú fijo no tapa los títulos */
+}
+
+
+/* ---------- ENCABEZADO ---------- */
+header{
+    max-width: 62rem;
+    margin: 2rem auto 0;
+    padding: clamp(2rem, 6vw, 4rem) 5%;
+    text-align: center;
+    border: 1px solid rgba(201, 162, 75, 0.45);
+    background: linear-gradient(160deg, rgba(18, 18, 18, 0.9), rgba(7, 7, 7, 0.9));
+
+    /* [NUEVO 1] animation + @keyframes
+       VISIBLE: al cargar la página, el encabezado aparece subiendo y encendiéndose (ver @keyframes entrada). */
+    animation: entrada 1.2s ease-out both;
+}
+
+h1{
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 1rem + 5vw, 4.5rem);
+    line-height: 1.1;
+
+    /* [NUEVO 2] letter-spacing: separación entre letras.
+       VISIBLE: el título principal se ve amplio y señorial. */
+    letter-spacing: 0.12em;
+
+    /* Texto con degradado dorado. El degradado se mueve gracias a la animación "brillo". */
+    background: linear-gradient(100deg, var(--oro-oscuro) 20%, var(--oro-claro) 40%, var(--oro) 50%, var(--oro-claro) 60%, var(--oro-oscuro) 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* [NUEVO 1] animation (segunda vez): un destello dorado recorre el título sin parar.
+       VISIBLE: el brillo cruza las letras cada 6 segundos. */
+    animation: brillo 6s linear infinite;
+
+    /* [NUEVO 3] filter: drop-shadow() = sombra que sigue la forma de las letras.
+       (Se usa filter en vez de text-shadow porque el texto tiene fondo recortado.)
+       VISIBLE: halo dorado alrededor del título. */
+    filter: drop-shadow(0 0 14px rgba(201, 162, 75, 0.45));
+}
+
+header p{
+    max-width: 60ch;
+    margin: 1.25rem auto 0;
+    letter-spacing: 0.08em;
+
+    /* [NUEVO 4] opacity: transparencia del elemento.
+       VISIBLE: el subtítulo se ve más tenue que el título para dar jerarquía. */
+    opacity: 0.7;
+}
+
+
+/* ---------- SEPARADORES ---------- */
+hr{
+    border: none;
+    height: 1px;
+    max-width: 62rem;
+    margin: 2rem auto;
+    background: linear-gradient(90deg, transparent, var(--oro), transparent);
+}
+
+
+/* ---------- MENÚ DE NAVEGACIÓN ---------- */
+nav{
+    position: sticky;
+    top: 1rem;
+    z-index: 10;                      /* queda por encima de las tarjetas al hacer scroll */
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    max-width: 62rem;
+    margin: 0 auto 2.5rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 75, 0.5);
+    background: rgba(7, 7, 7, 0.45);  /* semitransparente: deja pasar lo que hay detrás */
+
+    /* [NUEVO 5] backdrop-filter: desenfoca lo que está DETRÁS del menú (efecto vidrio).
+       VISIBLE: haz scroll y verás las tarjetas y el texto borrosos al pasar bajo el menú. */
+    backdrop-filter: blur(12px) saturate(140%);
+}
+
+nav a{
+    color: var(--oro);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 0.5em 1.2em;
+    border-radius: 999px;
+    border: 1px solid transparent;
+
+    /* [NUEVO 6] TRANSICIÓN completa con sus 4 propiedades por separado.
+       VISIBLE: al pasar el mouse, el color, el borde y la separación de letras cambian poco a poco. */
+    transition-property: color, border-color, letter-spacing;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out;
+    transition-delay: 0.05s;
+}
+
+nav a:hover{
+    color: var(--oro-claro);
+    border-color: var(--oro);
+    letter-spacing: 0.18em;           /* letter-spacing animado por la transición */
+}
+
+nav a:focus-visible{
+    outline: 2px solid var(--oro-claro);
+    outline-offset: 3px;
+}
+
+
+/* ---------- CONTENEDOR Y REJILLA ---------- */
+.contenedor{
+    max-width: 62rem;
+    margin: 0 auto;
+}
+
+.rejilla{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    align-items: start;
+}
+
+
+/* ---------- TARJETAS ---------- */
+.tarjeta{
+    padding: 1.75rem;
+    background: linear-gradient(145deg, var(--carbon), #0B0B0B);
+    border: 1px solid rgba(201, 162, 75, 0.3);
+    border-radius: 4px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.4s, transform 0.4s;
+}
+
+.tarjeta:hover{
+    border-color: var(--oro);
+    transform: translateY(-4px);
+}
+
+h2{
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--oro);
+    margin-bottom: 1.25rem;
+
+    /* [NUEVO 7] text-shadow: sombra del TEXTO (desplazamiento x, y, difuminado, color).
+       VISIBLE: con desplazamiento 0 funciona como un brillo dorado alrededor de cada título de sección. */
+    text-shadow: 0 0 14px rgba(201, 162, 75, 0.55);
+
+    letter-spacing: 0.06em;
+}
+
+
+/* ---------- TABLA ---------- */
+.tabla-scroll{
+    overflow-x: auto;                 /* en celulares la tabla se desliza de lado */
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td{
+    padding: 0.9em 0.75em;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid rgba(201, 162, 75, 0.25);
+}
+
+th{
+    font-weight: 500;
+    color: var(--oro);
+    letter-spacing: 0.06em;
+    background: rgba(201, 162, 75, 0.08);
+}
+
+tbody tr{
+    transition: background-color 0.4s;
+}
+
+tbody tr:hover{
+    background-color: rgba(201, 162, 75, 0.06);
+}
+
+
+/* ---------- FOTO DE PERFIL ---------- */
+figure img{
+    width: 7.5rem;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;              /* cuadro perfecto: necesario para que object-fit se note */
+
+    /* [NUEVO 8] object-fit: cover -> la foto llena el círculo recortando lo que sobra, sin deformarse.
+       VISIBLE: aunque la foto original no sea cuadrada, se ve proporcionada. */
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 3px solid var(--oro);
+
+    /* [NUEVO 3] filter (segunda vez): grayscale + sepia + brightness = efecto fotografía antigua.
+       VISIBLE: la foto se ve en tonos sepia oscuros y al pasar el mouse recupera su color. */
+    filter: grayscale(100%) sepia(35%) contrast(1.1) brightness(0.9);
+    transition: filter 0.6s;
+}
+
+figure img:hover{
+    filter: grayscale(0%) sepia(0%) contrast(1.05) brightness(1);
+}
+
+figcaption{
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    opacity: 0.6;                     /* [NUEVO 4] opacity: el pie de foto queda más tenue */
+}
+
+abbr{
+    color: var(--oro-claro);
+    text-decoration: underline dotted var(--oro);
+    text-underline-offset: 0.3em;
+
+    /* [NUEVO 9] cursor: forma del puntero del mouse.
+       VISIBLE: sobre el alias el puntero cambia a "?" (help) porque tiene una explicación en title. */
+    cursor: help;
+}
+
+progress{
+    width: 80%;
+    max-width: 10rem;
+    height: 0.9rem;
+
+    /* [NUEVO 10] accent-color: color de los controles nativos del navegador (progress, checkbox, radio, range).
+       VISIBLE: la barra de progreso de la carrera se rellena en dorado. */
+    accent-color: var(--oro);
+}
+
+
+/* ---------- DESPLEGABLES ---------- */
+summary{
+    cursor: pointer;                  /* [NUEVO 9] cursor: manito de clic sobre los desplegables */
+    font-weight: 500;
+    color: var(--oro-claro);
+    padding: 0.4em 0;
+    transition: color 0.4s;
+}
+
+summary:hover{
+    color: var(--oro);
+}
+
+ul{
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+}
+
+li{
+    margin-bottom: 0.5rem;
+}
+
+li::marker{
+    color: var(--oro);
+}
+
+details[open] ul{
+    animation: entrada-suave 0.6s ease-out;   /* [NUEVO 1] animation: la lista aparece al abrir el desplegable */
+}
+
+
+/* ---------- PIE DE PÁGINA ---------- */
+footer{
+    max-width: 62rem;
+    margin: 3rem auto 0;
+    padding: 0 0 2rem;
+    text-align: center;
+    color: var(--oro);
+    letter-spacing: 0.08em;
+}
+
+address{
+    font-style: normal;
+}
+
+
+/* =========================================================
+   ANIMACIONES  [NUEVO 1] @keyframes
+   ========================================================= */
+
+/* El encabezado sube y se enciende al cargar la página */
+@keyframes entrada{
+    from{
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* El degradado dorado del título se desplaza de lado a lado */
+@keyframes brillo{
+    from{ background-position: 200% center; }
+    to{   background-position: 0% center; }
+}
+
+/* Las listas aparecen al abrir un desplegable */
+@keyframes entrada-suave{
+    from{
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- ACCESIBILIDAD: sin animaciones si el usuario las desactivó ---------- */
+@media (prefers-reduced-motion: reduce){
+    *{
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}
